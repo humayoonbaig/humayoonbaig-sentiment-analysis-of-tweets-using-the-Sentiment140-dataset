@@ -1,113 +1,85 @@
-<<<<<<< HEAD
-# Twitter Sentiment Analysis Using Machine Learning
+# Twitter sentiment analysis
 
-**Course:** Hardware and Software for Big Data (Mod. A)  
-**Professor:** Giancarlo Sperli  
-**Author:** Hamayoon Baig  
-**Student ID:** D0300190
-
----
-
-## Overview
-
-This project performs sentiment analysis on tweets using the **Sentiment140** dataset (1.6 million tweets). The goal is to classify tweets as **positive** or **negative** based on their textual content, leveraging both traditional machine learning and big data tools (PySpark + Databricks).
+Course: Hardware and Software for Big Data (Mod. A)
+Professor: Giancarlo Sperli
+Author: Hamayoon Baig
+Student ID: D0300190
 
 ---
 
-## Repository Contents
+## What this is
 
-| File | Description |
-|------|-------------|
-| `Hamayoon_Baig_Report_D0300190.docx` | Full written project report with methodology, results, and visualizations |
-| `Humayoonbigdata_final.dbc` | Databricks notebook archive (`.dbc`) containing all executable code |
+Sentiment analysis on the Sentiment140 dataset, which has 1.6 million tweets labeled as positive or negative. I trained three classifiers, compared them, and wrote it all up. The code runs on Databricks with PySpark and scikit-learn.
+
+---
+
+## Files
+
+| File | What it is |
+|------|------------|
+| `Hamayoon_Baig_Report_D0300190.docx` | The written report with methodology, results, and plots |
+| `Humayoonbigdata_final.dbc` | Databricks notebook archive with all the code |
 | `README.md` | This file |
 
 ---
 
 ## Dataset
 
-**Sentiment140** — sourced via Kaggle (`kazanova/sentiment140`)
+Sentiment140, from Kaggle (`kazanova/sentiment140`).
 
-- **Size:** 1,600,000 tweets
-- **Columns:** `target`, `id`, `date`, `flag`, `user`, `text`
-- **Labels:** `0` = Negative, `4` = Positive (remapped to `0`/`1` in preprocessing)
-- **Date Range:** April 7 – June 25, 2009
+1,600,000 tweets. Six columns: `target`, `id`, `date`, `flag`, `user`, `text`. Labels are `0` (negative) and `4` (positive), remapped to `0`/`1` during preprocessing. All tweets date from April 7 to June 25, 2009.
 
 ---
 
-## Pipeline
+## How the pipeline works
 
-### 1. Data Loading & Exploration
-- Dataset downloaded via `kagglehub` and loaded into both **Pandas** and **PySpark** DataFrames.
-- Columns renamed for clarity; date column converted to timestamp format.
-- Basic EDA: shape, data types, null check (zero missing values), class distribution visualization.
+The dataset gets downloaded with `kagglehub` and loaded into Pandas and PySpark DataFrames. Columns are renamed, the date column is parsed into a timestamp, and a null check confirms nothing is missing.
 
-### 2. Preprocessing
-- Target labels remapped (`4 → 1`).
-- A balanced subset of **40,000 tweets** (20k positive + 20k negative) used for ML training.
-- Text lowercased.
-- **Snowball Stemmer** applied; English stopwords removed via NLTK.
-- Features extracted using **TF-IDF Vectorization** (`TfidfVectorizer` from scikit-learn).
+For training, I remapped the positive label to `1` and took a balanced subset of 40,000 tweets (20k per class). Text is lowercased, stopwords removed with NLTK, and words stemmed with Snowball Stemmer. TF-IDF vectorization produces the feature matrix. The split is 80/20, stratified.
 
-### 3. Train/Test Split
-- 80/20 split with stratification (`random_state=2`).
-
-### 4. Models Trained & Evaluated
+Three models trained and compared:
 
 | Model | Accuracy | Precision | Recall | F1 Score |
 |-------|----------|-----------|--------|----------|
-| **Logistic Regression** | 0.7551 | 0.7451 | 0.7755 | 0.7600 |
-| **SVM (Linear Kernel)** | 0.7530 | 0.7460 | 0.7673 | 0.7565 |
-| **Random Forest** (n=100) | 0.7351 | 0.7412 | 0.7225 | 0.7317 |
+| Logistic Regression | 0.7551 | 0.7451 | 0.7755 | 0.7600 |
+| SVM (linear kernel) | 0.7530 | 0.7460 | 0.7673 | 0.7565 |
+| Random Forest (n=100) | 0.7351 | 0.7412 | 0.7225 | 0.7317 |
 
-### 5. Visualizations
-- Sentiment distribution bar chart
-- Confusion matrix (Logistic Regression)
-- Model comparison bar chart (Accuracy, Precision, Recall, F1)
+The notebook also has a class distribution bar chart, a confusion matrix for the logistic regression model, and a grouped bar chart comparing all three models on accuracy, precision, recall, and F1.
 
 ---
 
-## Tech Stack
+## Tools and libraries
 
-- **Platform:** Databricks (PySpark runtime, Python 3.9)
-- **Languages:** Python
-- **Key Libraries:**
-  - `pyspark` — distributed data loading, date parsing, aggregation
-  - `pandas`, `numpy` — data manipulation
-  - `scikit-learn` — Logistic Regression, SVM, Random Forest, TF-IDF, train/test split, evaluation metrics
-  - `nltk` — tokenization, stopword removal, stemming
-  - `matplotlib`, `seaborn` — visualization
-  - `kagglehub` — dataset download
+Runs on Databricks with PySpark and Python 3.9.
 
----
-
-## How to Run
-
-### Option A — Databricks
-1. Import `Humayoonbigdata_final.dbc` into a Databricks workspace.
-2. Attach to a cluster with Python 3.9+ and the libraries listed above.
-3. Run all cells sequentially.
-
-### Option B — Local / Other Spark Environment
-1. Extract the notebook from the `.dbc` archive (it is a ZIP containing a JSON-formatted Python notebook).
-2. Convert to `.py` or `.ipynb` as needed.
-3. Ensure a Spark session is available and all dependencies are installed:
-   ```bash
-   pip install kagglehub nltk scikit-learn matplotlib seaborn numpy pandas
-   ```
-4. Run the script.
+- `pyspark` for distributed loading and date parsing
+- `pandas` and `numpy` for data manipulation
+- `scikit-learn` for the classifiers, TF-IDF, train/test splitting, and evaluation
+- `nltk` for stopwords and stemming
+- `matplotlib` and `seaborn` for plots
+- `kagglehub` to download the dataset
 
 ---
 
-## Results Summary
+## Running it
 
-All three classifiers achieve roughly **73–76% accuracy** on the test set. Logistic Regression slightly outperforms the others overall, with the best balance of precision, recall, and F1 score. The project demonstrates the full end-to-end NLP pipeline: data acquisition, preprocessing, feature engineering (TF-IDF), model training, evaluation, and visualization.
+On Databricks: import `Humayoonbigdata_final.dbc`, attach a Python 3.9+ cluster, run all cells top to bottom.
+
+Locally or in another Spark setup: the `.dbc` file is really just a ZIP containing a JSON-formatted Python notebook. Extract it, convert to `.py` or `.ipynb`, make sure you have Spark and the dependencies:
+
+```bash
+pip install kagglehub nltk scikit-learn matplotlib seaborn numpy pandas
+```
+
+---
+
+## Results
+
+All three models land between 73% and 76% accuracy on the test set. Logistic Regression edges out the other two with an F1 of 0.76. SVM is right behind. Random Forest trails a bit, mostly because its recall is lower (0.72 vs 0.77 for logistic regression). Tweets are short and noisy, and TF-IDF bag of words only captures so much, so these numbers seem reasonable for this approach.
 
 ---
 
 ## License
 
-This project was completed for academic purposes as part of coursework at the university level.
-=======
-# sentiment-analysis-of-tweets-using-the-Sentiment140-dataset
->>>>>>> 7346cd45b1e9e04b05882dfb27dba74d363d591e
+Academic coursework.
