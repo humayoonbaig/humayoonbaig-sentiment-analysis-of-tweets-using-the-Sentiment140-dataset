@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Twitter Sentiment Analysis Using Machine Learning
 
 **Course:** Hardware and Software for Big Data (Mod. A)  
@@ -107,3 +108,6 @@ All three classifiers achieve roughly **73–76% accuracy** on the test set. Log
 ## License
 
 This project was completed for academic purposes as part of coursework at the university level.
+=======
+# sentiment-analysis-of-tweets-using-the-Sentiment140-dataset
+>>>>>>> 7346cd45b1e9e04b05882dfb27dba74d363d591e
